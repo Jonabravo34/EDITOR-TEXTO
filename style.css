@@ -1,0 +1,119 @@
+/* Estilos profesionales para el Editor de Texto */
+
+/* Estilo general */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+h2, h3 {
+    text-align: center;
+    color: #222;
+    font-weight: 600;
+}
+
+/* Contenedor principal del editor */
+.editor-container {
+    max-width: 900px;
+    margin: 25px auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Textarea */
+#editorTexto {
+    width: 100%;
+    height: 260px;
+    padding: 18px;
+    border: 1px solid #bfc7d1;
+    border-radius: 10px;
+    font-size: 16px;
+    resize: vertical;
+    transition: border 0.3s ease, background 0.3s ease;
+    background: #fdfdfd;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.08);
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+#editorTexto:focus {
+    outline: none;
+    border-color: #2b7cff;
+    background: #ffffff;
+}
+
+/* Botones */
+.botones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #2b7cff;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: #195bcc;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Contenedores de resultados */
+#resultado,
+#resultado2 {
+    max-width: 900px;
+    margin: 10px auto 30px auto;
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 40px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    font-size: 15px;
+    white-space: pre-line;
+}
+
+/* Sección extra (buscador/agregar) */
+#extraContainer {
+    max-width: 900px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#extra {
+    width: 70%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+#extra:focus {
+    outline: none;
+    border-color: #2b7cff;
+}
+
+#extraContainer button {
+    margin-right: 10px;
+}
