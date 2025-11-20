@@ -30,7 +30,7 @@ c++
     }
     contarConsonantes(frase){
         let c=0
-        const consonantes=["b","c","d","f","g","h","j","k","m","n","ñ","p", "q", "r", "s", "t", "v", "w", "x", "y", "z"]
+        const consonantes=["b","c","d","f","g","h","l","j","k","m","n","ñ","p", "q", "r", "s", "t", "v", "w", "x", "y", "z"]
         for (let i=0 ; i<frase.length;i++){
             if (consonantes.includes(frase[i].toLowerCase())){
                 c++
@@ -300,5 +300,124 @@ function ejercicio15(){
     const obj = {texto , texto2}
     const resp = (ejer.agregarinicio(obj.texto , obj.texto2))
     const resp1= (ejer.agregarfinal(obj.texto , obj.texto2))
-    document.getElementById("resultado2").innerHTML = texto + "\n" + "Al inicio : " + resp + "\n" + "Al Final : " +resp1  
+    document.getElementById("resultado2").innerHTML = "Frase original : "+texto +"\n"+ "Palabra Insertada : "+texto2 +"\n" + "Al inicio : " + resp + "\n" + "Al Final : " +resp1  
+}
+//COSAS DEL EDITOR (Hecho con IA)
+function aplicarNegrita() {
+    const editor = document.getElementById('editorTexto');
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const texto = editor.value;
+    
+    // Verificar si hay texto seleccionado
+    if (start === end) {
+        document.getElementById('resultado').innerText = '⚠️ Por favor, selecciona el texto que deseas poner en negrita';
+        return;
+    }
+    
+    const textoSeleccionado = texto.substring(start, end);
+    const antes = texto.substring(0, start);
+    const despues = texto.substring(end);
+    
+    // Aplicar formato negrita con ** **
+    const nuevoTexto = antes + '**' + textoSeleccionado + '**' + despues;
+    
+    // Actualizar el contenido del editor
+    editor.value = nuevoTexto;
+    
+    // Mostrar resultado
+    document.getElementById('resultado').innerText = '✅ Negrita aplicada a: "' + textoSeleccionado + '"';
+    
+    // Restaurar el foco y posicionar el cursor después del texto formateado
+    editor.focus();
+    editor.selectionStart = start + 2;
+    editor.selectionEnd = end + 2;
+}
+
+// Función para aplicar SUBRAYADO al texto seleccionado
+function aplicarSubrayado() {
+    const editor = document.getElementById('editorTexto');
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const texto = editor.value;
+    
+    // Verificar si hay texto seleccionado
+    if (start === end) {
+        document.getElementById('resultado').innerText = '⚠️ Por favor, selecciona el texto que deseas subrayar';
+        return;
+    }
+    
+    const textoSeleccionado = texto.substring(start, end);
+    const antes = texto.substring(0, start);
+    const despues = texto.substring(end);
+    
+    // Aplicar formato subrayado con <u> </u>
+    const nuevoTexto = antes + '<u>' + textoSeleccionado + '</u>' + despues;
+    
+    // Actualizar el contenido del editor
+    editor.value = nuevoTexto;
+    
+    // Mostrar resultado
+    document.getElementById('resultado').innerText = '✅ Subrayado aplicado a: "' + textoSeleccionado + '"';
+    
+    // Restaurar el foco y posicionar el cursor después del texto formateado
+    editor.focus();
+    editor.selectionStart = start + 3;
+    editor.selectionEnd = end + 3;
+}
+
+// Función alternativa para QUITAR formato de negrita
+function quitarNegrita() {
+    const editor = document.getElementById('editorTexto');
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const texto = editor.value;
+    
+    if (start === end) {
+        document.getElementById('resultado').innerText = '⚠️ Por favor, selecciona el texto del que deseas quitar la negrita';
+        return;
+    }
+    
+    const textoSeleccionado = texto.substring(start, end);
+    const antes = texto.substring(0, start);
+    const despues = texto.substring(end);
+    
+    // Quitar los marcadores ** **
+    const textoLimpio = textoSeleccionado.replace(/\*\*/g, '');
+    const nuevoTexto = antes + textoLimpio + despues;
+    
+    editor.value = nuevoTexto;
+    
+    // Mostrar resultado
+    document.getElementById('resultado').innerText = '✅ Negrita removida de: "' + textoSeleccionado + '"';
+    
+    editor.focus();
+}
+
+// Función alternativa para QUITAR formato de subrayado
+function quitarSubrayado() {
+    const editor = document.getElementById('editorTexto');
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const texto = editor.value;
+    
+    if (start === end) {
+        document.getElementById('resultado').innerText = '⚠️ Por favor, selecciona el texto del que deseas quitar el subrayado';
+        return;
+    }
+    
+    const textoSeleccionado = texto.substring(start, end);
+    const antes = texto.substring(0, start);
+    const despues = texto.substring(end);
+    
+    // Quitar las etiquetas <u> </u>
+    const textoLimpio = textoSeleccionado.replace(/<u>|<\/u>/g, '');
+    const nuevoTexto = antes + textoLimpio + despues;
+    
+    editor.value = nuevoTexto;
+    
+    // Mostrar resultado
+    document.getElementById('resultado').innerText = '✅ Subrayado removido de: "' + textoSeleccionado + '"';
+    
+    editor.focus();
 }

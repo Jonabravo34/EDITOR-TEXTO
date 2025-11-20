@@ -1,59 +1,76 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editor de Texto</title>
-
+    <title>Editor de Texto Profesional</title>
+    
     <!-- Archivo CSS externo -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h2>Editor de Texto</h2>
+    <div class="container">
+        <header>
+            <h1>📝 Editor de Texto Profesional</h1>
+        </header>
 
-    <div class="editor-container">
-        <textarea id="editorTexto" placeholder="Escribe aquí..."></textarea>
-        
+        <!-- Barra de herramientas de formato -->
+        <div class="toolbar">
+            <div class="toolbar-group">
+                <button onclick="aplicarNegrita()" title="Negrita (selecciona texto primero)">
+                    <b>B</b>
+                </button>
+                <button onclick="aplicarSubrayado()" title="Subrayado (selecciona texto primero)">
+                    <u>U</u>
+                </button>
+            </div>
+            <div class="toolbar-group">
+                <button onclick="quitarNegrita()" title="Quitar negrita">Quitar <b>B</b></button>
+                <button onclick="quitarSubrayado()" title="Quitar subrayado">Quitar <u>U</u></button>
+            </div>
+        </div>
 
-        <div class="botones">
-            <button onclick="ejercicio1()">Contar Palabras</button>
-            <button onclick="ejercicio2()">Contar Signos de Puntuacion</button>
-            <button onclick="ejercicio3()">Contar Vocales</button>
-            <button onclick="ejercicio4()">Contar Consonantes</button>
-            <button onclick="ejercicio5()">Contar Digitos</button>
-            <button onclick="ejercicio6()">Contar palabras que empiezen con Mayusculas</button>
-            <button onclick="ejercicio7()">Contar palabras que empiezen con minusculas</button>
-            <button onclick="ejercicio8()">Contar Parrafos</button>
-            <button onclick="ejercicio9()">Invertir Texto</button>
-            <button onclick="ejercicio10()">Contar caracteres</button>
-            <button onclick="ejercicio13()">Contar caracteres en posicion par</button>
-            <button onclick="ejercicio14()">Contar caracteres en posicion impar</button>
+        <!-- Editor de texto -->
+        <div class="editor-section">
+            <textarea id="editorTexto" placeholder="Comienza a escribir tu texto aquí..."></textarea>
+        </div>
 
-            
+        <!-- Análisis de texto -->
+        <div class="analisis-section">
+            <h2>🔍 Análisis de Texto</h2>
+            <div class="botones-grid">
+                <button onclick="ejercicio1()">📊 Contar Palabras</button>
+                <button onclick="ejercicio2()">❗ Contar Puntuación</button>
+                <button onclick="ejercicio3()">🅰️ Contar Vocales</button>
+                <button onclick="ejercicio4()">🅱️ Contar Consonantes</button>
+                <button onclick="ejercicio5()">🔢 Contar Dígitos</button>
+                <button onclick="ejercicio6()">🔠 Palabras con Mayúscula</button>
+                <button onclick="ejercicio7()">🔡 Palabras con Minúscula</button>
+                <button onclick="ejercicio8()">📄 Contar Párrafos</button>
+                <button onclick="ejercicio9()">🔄 Invertir Texto</button>
+                <button onclick="ejercicio10()">📝 Contar Caracteres</button>
+                <button onclick="ejercicio13()">⚖️ Caracteres Posición Par</button>
+                <button onclick="ejercicio14()">⚖️ Caracteres Posición Impar</button>
+            </div>
+            <div id="resultado" class="resultado"></div>
+        </div>
 
-            
-
-
+        <!-- Búsqueda y modificación -->
+        <div class="busqueda-section">
+            <h2>🔎 Buscar y Modificar</h2>
+            <div class="busqueda-container">
+                <input id="extra" type="text" placeholder="Escribe palabra o carácter..." />
+                <button onclick="ejercicio11()">🔍 Buscar Palabra</button>
+                <button onclick="ejercicio12()">🔤 Buscar Carácter</button>
+                <button onclick="ejercicio15()">➕ Agregar Palabra</button>
+            </div>
+            <div id="resultado2" class="resultado"></div>
         </div>
     </div>
 
-    <h3>Resultado:</h3>
-    <div id="resultado"></div>
-    
-<h2>Buscador/Aumentar</h2>
-<div id="extraContainer">
-    <input id="extra" type="text" placeholder="Escribe aquí..." />
-    <button onclick="ejercicio11()">Buscar palabra</button>
-    <button onclick="ejercicio12()">Buscar caracter</button>
-    <button onclick="ejercicio15()">Agregar Palabra</button>
-
-</div>
-
-<h3>Resultado:</h3>
-    <div id="resultado2"></div>
-
-    <!-- Aquí cargas tu archivo JS con la clase -->
+    <!-- Archivo JavaScript externo -->
     <script src="ejercicio.js"></script>
 
 </body>
